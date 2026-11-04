@@ -93,6 +93,23 @@ export async function servirMedia(requete, env) {
   return new Response(methode === 'HEAD' ? null : tout.slice(debut, fin + 1), { status: 206, headers: entetes });
 }
 
+/**
+ * Évite la mise en pause du projet Supabase (formule gratuite : pause après
+ * sept jours sans activité). Une fois par jour, interroge la base comme le
+ * flux d'agenda le fait, avec un jeton qui n'existe pas : la base répond
+ * « rien » (null), sans lire ni écrire aucune donnée.
+ */
+export async function reveillerBase(env, appeler = fetch) {
+  if (!env.SUPABASE_PUBLISHABLE_KEY) return { ok: false, raison: 'clé absente' };
+  const rep = await appeler(`${SUPABASE}/rest/v1/rpc/calendar_feed`, {
+    method: 'POST',
+    headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, 'content-type': 'application/json' },
+    body: JSON.stringify({ feed_token: '0'.repeat(48) }),
+    signal: AbortSignal.timeout(10000),
+  });
+  return { ok: rep.ok, statut: rep.status };
+}
+
 export default {
   async fetch(requete, env) {
     const url = new URL(requete.url);
@@ -106,6 +123,10 @@ export default {
       });
     }
     return env.ASSETS.fetch(requete);
+  },
+  // Déclenché chaque jour par le cron de wrangler.jsonc.
+  async scheduled(_evenement, env, ctx) {
+    ctx.waitUntil(reveillerBase(env).catch(() => {}));
   },
 };
 
