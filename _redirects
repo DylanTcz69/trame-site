@@ -8,6 +8,7 @@
 /aide              /aide.html             200
 /age               /age.html              200
 /mentions-legales  /mentions-legales.html 200
+/conditions        /conditions.html       200
 
 # Lien d'invitation court : trameapp.app/join/<jeton> → écran de l'app.
 /join/*            /app/join/:splat       302

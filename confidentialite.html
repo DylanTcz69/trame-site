@@ -33,7 +33,7 @@
       <nav><a href="/">Accueil</a><a href="/securite">Sécurité</a></nav>
     </header>
     <h1>Politique de confidentialité</h1>
-    <p class="muted">Dernière mise à jour : 19 octobre 2026</p>
+    <p class="muted">Dernière mise à jour : 22 décembre 2026</p>
 
     <p class="lead">Trame est une application familiale : vos données appartiennent à votre foyer, pas à nous.</p>
 
@@ -55,6 +55,8 @@
         <li>Votre position, uniquement si vous activez le partage dans le module Localisation, et seulement lorsque l’application est ouverte. Aucun suivi en arrière-plan. Elle est visible de tous les membres du foyer, y compris ceux en lecture seule. Pour afficher le nom de la rue et de la ville, vos coordonnées sont envoyées au service de localisation d’Apple.</li>
         <li>Si vous acceptez les notifications : un identifiant de notification propre à votre téléphone. Il est effacé quand vous vous déconnectez, si le téléphone est connecté à Internet à ce moment.</li>
         <li>Si un adulte du foyer relie un agenda Google ou Outlook : l’adresse secrète de cet agenda et une copie de ses événements.</li>
+        <li>Sur iPhone : l’empreinte de la clé du widget (voir ci-dessous), avec votre compte, le foyer et la date de création.</li>
+        <li>Si vous reliez un assistant IA : votre accord, l’empreinte de la clé de connexion et un journal des gestes (voir « Assistant IA »).</li>
       </ul>
     </section>
 
@@ -98,6 +100,57 @@
     </section>
 
     <section class="bloc">
+      <h2>Widgets (iPhone)</h2>
+      <p>
+        Quand vous êtes connecté, l’application remet aux widgets une clé limitée au foyer affiché :
+        lire les courses et cocher des articles, lire les titres, horaires et participants de
+        l’agenda avec les prénoms et couleurs des membres, rien d’autre. Ce n’est pas votre session de connexion. Elle est rangée dans le Trousseau iOS,
+        remplacée quand vous changez de foyer et effacée du téléphone quand vous vous déconnectez ;
+        si vous êtes retiré du foyer, elle cesse de fonctionner. Les widgets lisent directement chez
+        notre hébergeur et gardent la dernière liste et le dernier agenda reçus sur le téléphone pour
+        le hors ligne. Ce qu’ils affichent est visible de toute personne qui voit votre écran
+        d’accueil ou, pour ceux de l’écran verrouillé, votre téléphone verrouillé. Pour masquer alors
+        le titre du rendez-vous, activez « Masquer le contenu » (Réglages › Notifications) ou retirez
+        l’accès aux widgets de l’écran verrouillé dans les réglages d’iOS (Face ID et code).
+      </p>
+    </section>
+
+    <section class="bloc">
+      <h2>Assistant IA (facultatif)</h2>
+      <p>
+        Un adulte peut relier à Trame son assistant <strong>Claude</strong>, d’<strong>Anthropic</strong>,
+        société américaine. Rien n’est transmis tant qu’il n’a pas touché « J’accepte et j’active »
+        (Réglages › Assistant IA, sur iPhone), puis autorisé la connexion.
+      </p>
+      <p>Quand il l’utilise, sont transmis à Anthropic, selon sa demande :</p>
+      <ul>
+        <li>les rendez-vous saisis dans Trame pour la période demandée, y compris ceux des autres membres : titre, date, heure, lieu et participants ;</li>
+        <li>les prénoms des membres du foyer, enfants compris ;</li>
+        <li>la liste de courses.</li>
+      </ul>
+      <p>
+        Parmi les agendas Google ou Outlook relus dans Trame, seuls ceux attribués à cette personne
+        sont transmis. Les notes, messages, dépenses, documents, photos et la position ne le sont
+        jamais. L’assistant peut ajouter des articles et des événements, et cocher des articles de
+        courses, au nom de la personne ; il ne supprime rien.
+      </p>
+      <p>
+        Ce que Claude lit est ensuite traité par Anthropic selon ses conditions et les réglages du
+        compte Claude, notamment pour la conservation
+        (<a href="https://privacy.claude.com">privacy.claude.com</a>). Les échanges passent par un
+        service de Trame hébergé chez Cloudflare.
+      </p>
+      <p>
+        Nous gardons : l’accord, l’empreinte de la clé de connexion avec le nom de l’assistant, le
+        fuseau horaire et la date de dernière utilisation, et un journal (qui, quel assistant, quel
+        geste, quand, combien d’éléments, jamais le contenu), effacé après 90 jours. Les autres
+        adultes du foyer sont prévenus quand un assistant est relié et voient les connexions et le
+        journal. Retirer l’accès le coupe aussitôt ; une connexion inutilisée pendant 90 jours
+        expire. Ce qui a déjà été transmis reste soumis aux règles d’Anthropic.
+      </p>
+    </section>
+
+    <section class="bloc">
       <h2>Où elles sont conservées</h2>
       <p>
         Chez <strong>Supabase</strong> (base de données, stockage de fichiers, authentification),
@@ -125,8 +178,9 @@
         <strong>Communication hors du Québec.</strong> Vos renseignements sont conservés dans
         l’Union européenne. Ils y bénéficient du Règlement général sur la protection des données
         (RGPD), dont le niveau de protection est comparable à celui exigé par la Loi 25. Seuls les
-        éléments décrits ci-dessus (texte des notifications, agendas partagés) passent par des
-        services situés aux États-Unis.
+        éléments décrits ci-dessus (texte des notifications, agendas partagés et, si vous reliez un
+        assistant IA, ce que vous lui demandez de lire ou d’ajouter) passent par des services situés
+        aux États-Unis.
       </p>
       <p>
         Sur votre téléphone, la session de connexion est chiffrée et sa clé est rangée dans le
@@ -138,7 +192,7 @@
       <h2>Combien de temps</h2>
       <p>
         Tant que votre compte existe. Un élément supprimé est effacé définitivement après 30 jours ;
-        l’historique d’activité, après un an. Les services techniques qui font fonctionner Trame
+        l’historique d’activité, après un an ; le journal de l’assistant IA, après 90 jours. Les services techniques qui font fonctionner Trame
         (Cloudflare, Supabase, Expo) tiennent en plus des journaux techniques (adresse IP, adresse appelée)
         pendant une courte durée qui leur est propre.
       </p>
@@ -176,6 +230,7 @@
         <a href="/app">Ouvrir Trame</a>
         <a href="/securite">Sécurité</a>
         <a href="/confidentialite">Confidentialité</a>
+        <a href="/conditions">Conditions</a>
         <a href="/mentions-legales">Mentions légales</a>
         <a href="mailto:bonjour@trameapp.app">Contact</a>
       </nav>
